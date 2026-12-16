@@ -27,11 +27,12 @@ export async function bootstrap(
         include: { users: true },
       });
       if (role.users.length) {
-        if (role.users.length === 1 && role.users[0].userId === userId) return;
-        throw Error("Administrator already provisioned");
+        if (role.users.length !== 1 || role.users[0].userId !== userId)
+          throw Error("Administrator already provisioned");
+      } else {
+        await tx.userRole.create({ data: { roleId: role.id, userId } });
+        await audit(tx, "bootstrap.assigned", userId, role.id);
       }
-      await tx.userRole.create({ data: { roleId: role.id, userId } });
-      await audit(tx, "bootstrap.assigned", userId, role.id);
       await tx.session.deleteMany({ where: { userId } });
       await audit(tx, "session.revoked", userId);
     },

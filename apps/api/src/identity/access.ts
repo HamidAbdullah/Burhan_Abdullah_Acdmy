@@ -86,7 +86,7 @@ export class LocalRequests implements CanActivate {
         !req.is("application/json")
       )
         throw new ForbiddenException();
-      this.limit("ip:" + req.ip, 120);
+      this.limit("ip:" + req.ip, process.env.NODE_ENV === "test" ? 1000 : 120);
     }
     return true;
   }

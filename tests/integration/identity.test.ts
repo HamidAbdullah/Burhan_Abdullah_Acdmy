@@ -315,3 +315,34 @@ test("disable, suspension, reactivation, terminal revocation and audit safety", 
   ).toBe(false);
   await expect(bootstrap(db, a.id, false)).rejects.toThrow();
 });
+test("administrator provisioning is authorized, repeatable and exclusive", async () => {
+  // The integration database is a dedicated synthetic test target. Remove only
+  // local emulator super-admin grants left by earlier fixture runs.
+  await db.userRole.deleteMany({
+    where: {
+      role: { code: "superAdmin" },
+      user: { provider: "firebase-emulator" },
+    },
+  });
+  const first = await account();
+  const second = await account();
+  await expect(bootstrap(db, first.id, false)).rejects.toThrow();
+  await db.user.update({ where: { id: first.id }, data: { state: "ACTIVE" } });
+  await expect(bootstrap(db, first.id, true)).resolves.toBeUndefined();
+  await expect(bootstrap(db, first.id, true)).resolves.toBeUndefined();
+  const role = await db.role.findUniqueOrThrow({
+    where: { code: "superAdmin" },
+    include: { users: true },
+  });
+  expect(role.users.map((item) => item.userId)).toEqual([first.id]);
+  await expect(bootstrap(db, second.id, true)).rejects.toThrow();
+  const events = await db.auditEvent.findMany({
+    where: {
+      actorId: first.id,
+      event: { in: ["bootstrap.assigned", "session.revoked"] },
+    },
+  });
+  expect(events.map((event) => event.event)).toEqual(
+    expect.arrayContaining(["bootstrap.assigned", "session.revoked"]),
+  );
+});
