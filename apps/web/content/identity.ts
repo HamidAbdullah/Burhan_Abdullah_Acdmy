@@ -41,6 +41,11 @@ const en = {
   signedOut: "You have signed out.",
   staff: "Sign in with the invited account before entering your code.",
   account: "Account",
+  studentLogin: "Student Login",
+  guardianLogin: "Parent / Guardian Login",
+  staffLogin: "Teacher / Staff Login",
+  staffLoginHelp:
+    "Teacher and staff accounts are created by institutional invitation.",
 };
 export const identityText: Record<Locale, typeof en> = {
   en,
@@ -84,6 +89,11 @@ export const identityText: Record<Locale, typeof en> = {
     signedOut: "تم تسجيل الخروج.",
     staff: "سجّل الدخول بالحساب المدعو قبل إدخال الرمز.",
     account: "الحساب",
+    studentLogin: "دخول الطالب",
+    guardianLogin: "دخول الوالد أو ولي الأمر",
+    staffLogin: "دخول المعلم أو الموظف",
+    staffLoginHelp:
+      "تنشئ الأكاديمية حسابات المعلمين والموظفين عن طريق الدعوات فقط.",
   },
   ur: {
     login: "لاگ ان",
@@ -126,6 +136,11 @@ export const identityText: Record<Locale, typeof en> = {
     signedOut: "آپ لاگ آؤٹ ہو گئے ہیں۔",
     staff: "کوڈ درج کرنے سے پہلے مدعو اکاؤنٹ سے لاگ ان کریں۔",
     account: "اکاؤنٹ",
+    studentLogin: "طالب علم لاگ ان",
+    guardianLogin: "والدین یا سرپرست لاگ ان",
+    staffLogin: "استاد یا عملہ لاگ ان",
+    staffLoginHelp:
+      "اکیڈمی اساتذہ اور عملے کے اکاؤنٹ صرف دعوت کے ذریعے بناتی ہے۔",
   },
 };
 export const actions = {

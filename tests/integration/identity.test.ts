@@ -316,14 +316,13 @@ test("disable, suspension, reactivation, terminal revocation and audit safety", 
   await expect(bootstrap(db, a.id, false)).rejects.toThrow();
 });
 test("administrator provisioning is authorized, repeatable and exclusive", async () => {
-  // The integration database is a dedicated synthetic test target. Remove only
-  // local emulator super-admin grants left by earlier fixture runs.
-  await db.userRole.deleteMany({
-    where: {
-      role: { code: "superAdmin" },
-      user: { provider: "firebase-emulator" },
-    },
+  const existing = await db.userRole.count({
+    where: { role: { code: "superAdmin" } },
   });
+  if (existing)
+    throw new Error(
+      "A03 integration database must be isolated and contain no administrator fixtures",
+    );
   const first = await account();
   const second = await account();
   await expect(bootstrap(db, first.id, false)).rejects.toThrow();

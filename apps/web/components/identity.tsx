@@ -19,6 +19,11 @@ export function Identity({
   locale: Locale;
 }) {
   const t = identityText[locale];
+  const loginOptions = [
+    ["student", t.studentLogin, "/login?next=/student"],
+    ["guardian", t.guardianLogin, "/login?next=/parent"],
+    ["staff", t.staffLogin, "/login?next=/teacher"],
+  ] as const;
   const [state, set] = useState<
     "idle" | "loading" | "success" | "failed" | "limited"
   >("idle");
@@ -96,6 +101,16 @@ export function Identity({
           </div>
           <h1>{t[screen]}</h1>
           <p>{t.intro}</p>
+          {screen === "login" && (
+            <div className="grid gap-3" aria-label={t.account}>
+              {loginOptions.map(([, label, href]) => (
+                <Link key={href} className="card" href={href}>
+                  <b>{label}</b>
+                </Link>
+              ))}
+              <p className="text-sm">{t.staffLoginHelp}</p>
+            </div>
+          )}
           {state === "success" ? (
             <>
               <p role="status">
