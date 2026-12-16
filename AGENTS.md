@@ -15,3 +15,5 @@ Engineering owns implementation, maintenance, safety, tests and documentation. U
 Use conventional commits on feature branches. Preserve history, never force push or merge without founder or maintainer approval. Keep main stable. Update applicable issues, status, decisions, review responses and setup instructions. Keep the public repo free of private material, real learner records, credentials and sensitive logs. Validate inputs, restrict origins and privileges and use synthetic fixtures.
 
 Done requires the checks in docs/management/QA_REQUIREMENTS.md, documented evidence and limitations, pushed commits and a PR to main with acceptance criteria. Management independently reviews product, code, security and QA. Fix underlying defects on the same branch and rerun checks. Await explicit acceptance before the next batch.
+
+Defer CI/CD until development is complete. Run all verification and security checks locally during development. Keep the workflow example outside .github/workflows.
