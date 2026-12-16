@@ -12,6 +12,10 @@
     "tailwind-merge": "3.7.3",
     "class-variance-authority": "0.7.1",
     "@academy/design-tokens": "workspace:*",
-    "@academy/api-client": "workspace:*"
+    "@academy/api-client": "workspace:*",
+    "@fontsource-variable/plus-jakarta-sans": "5.3.1",
+    "@fontsource-variable/noto-naskh-arabic": "5.3.1",
+    "@fontsource-variable/noto-nastaliq-urdu": "5.3.1",
+    "lucide-react": "1.17.0"
   }
 }
