@@ -6,6 +6,8 @@ Knowledge. Faith. Excellence.
 
 ## Local foundation
 
+See [.env.example](.env.example) for required and optional variables. Shell settings take precedence. Keep .env private with mode 600. Native setup creates it automatically. For Docker, create it from the template only on a fresh setup, replace both passwords and match the application password in DATABASE_URL. Export NEXT_PUBLIC_API_ORIGIN separately for a custom web build. See [architecture, security and migration safeguards](docs/FOUNDATION.md).
+
 Use Node 24.24.0 and pnpm 10.34.10 via Corepack. From the repository root run `pnpm install --frozen-lockfile`. The apps share the root toolchain. Shared source in packages covers transport contracts, health client, theme, environment validation and compiler/linter settings.
 
 On a fresh local PostgreSQL 16 development instance with administrative socket access, run `bash infrastructure/native.sh` once. It creates the burhan_dev login and burhan_foundation database and writes an ignored owner-only .env. Stop on any name conflict. Never point migrations at a shared server. For an existing setup reuse the original .env.

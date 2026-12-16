@@ -10,14 +10,20 @@ export const environment = z.object({
     .refine((s) => new URL(s).origin === s && /^https?:/.test(s))
     .default("http://localhost:3000"),
 });
-export function requireDevelopment(url: string) {
-  const u = new URL(url);
+
+// Match the entire input before URL parsing can normalize ambiguous paths or hosts.
+const localTarget =
+  /^postgres(?:ql)?:\/\/burhan_dev:(?:[A-Za-z0-9._~-]|%[0-9a-fA-F]{2})+@(?:localhost|127\.0\.0\.1):(?:5432|55432)\/burhan_foundation$/;
+export function requireDevelopment(
+  url: string | undefined,
+  mode = process.env.NODE_ENV,
+) {
   if (
-    process.env.NODE_ENV === "production" ||
-    !["localhost", "127.0.0.1"].includes(u.hostname) ||
-    u.username !== "burhan_dev" ||
-    u.pathname !== "/burhan_foundation" ||
-    u.search
-  )
-    throw Error("Dedicated local development database required");
+    (mode !== undefined && mode !== "development" && mode !== "test") ||
+    !url ||
+    !localTarget.test(url)
+  ) {
+    throw new Error("Dedicated local development database required");
+  }
+  return url.replace("@localhost:", "@127.0.0.1:");
 }

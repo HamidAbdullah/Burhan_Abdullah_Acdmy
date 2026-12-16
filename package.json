@@ -25,7 +25,7 @@
   },
   "scripts": {
     "generate": "prisma generate",
-    "migrate": "prisma migrate deploy",
+    "migrate": "tsx prisma/migrate.ts",
     "seed": "prisma db seed",
     "web": "next dev apps/web",
     "api": "tsx --tsconfig apps/api/tsconfig.json apps/api/src/main.ts",
