@@ -1,7 +1,21 @@
 @theme {
-  --color-primary: #10483e;
-  --color-primary-foreground: #fffdf4;
-  --color-background: #faf7ee;
-  --color-foreground: #133f38;
-  --color-accent: #d7ad60;
+  --color-primary: #062d26;
+  --color-accent: #d9bc7c;
+  --color-ivory: #f8f5ed;
+  --color-primary-foreground: #ffffff;
+  --color-background: #ffffff;
+  --color-foreground: #10201c;
+  --color-slate: #64748b;
+  --color-copy: #435651;
+  --color-line: #dae1dc;
+  --color-highlight: #106956;
+  --font-sans: "Plus Jakarta Sans Variable", sans-serif;
+  --font-arabic: "Noto Naskh Arabic Variable", serif;
+  --font-urdu: "Noto Nastaliq Urdu Variable", serif;
+  --radius-panel: 1.25rem;
+  --radius-control: 0.75rem;
+  --shadow-panel: 0 12px 32px #062d260d;
+  --container-public: 80rem;
+  --spacing-section: clamp(3rem, 6vw, 5.5rem);
+  --breakpoint-wide: 78rem;
 }

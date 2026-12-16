@@ -13,3 +13,10 @@
 | FIX-002                | .env.example and README                                                  | Check .env is ignored and template tracked      |
 | FIX-003                | [Engineering reference](../FOUNDATION.md), management records and README | Review links and public content                 |
 | FIX-004                | [QA checklist](QA_REQUIREMENTS.md)                                       | PR #1 records commands, statuses and tested SHA |
+
+## Directive 005
+
+- Sections 3–8 and 16 cover branding, page composition and navigation in apps/web/app, components and packages/design-tokens.
+- Sections 9–15 cover discovery, profiles, pricing and previews in apps/web/content, route templates and client controls.
+- Sections 17–19 cover locale cookies, local fonts, metadata, sitemap and robots. Public indexing remains disabled.
+- Sections 20–25 map to tests/e2e/public.spec.ts, [review documentation](../A02.md) and actual captures in docs/evidence/a02.

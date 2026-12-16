@@ -1,6 +1,6 @@
 # Delivery order
 
-- A01 foundation and independent review
+- A01 foundation approved at 3b64530
 - A02 public site and design system
 - A03 authentication and permissions
 - A04 courses and content
@@ -13,4 +13,4 @@
 - A11 administration and reporting
 - A12 security, QA and staging
 
-Later stages cover advanced academics and libraries (B), mobile (C) and assisted education (D). No implementation authorization beyond A01.
+Later stages cover advanced academics and libraries (B), mobile (C) and assisted education (D). Directive 005 authorizes A02 only. A03 awaits management approval.

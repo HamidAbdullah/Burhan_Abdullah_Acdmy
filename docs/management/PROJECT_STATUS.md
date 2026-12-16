@@ -1,6 +1,12 @@
-# A01
+# Engineering status
 
-A01.1 accepted. Foundation implementation on feature/a01-foundation targets main. See the batch PR for evidence against the latest commit. Local PostgreSQL is the development target. Docker runtime verification remains open. A02 requires separate authorization.
+## A02 public website
+
+Directive 005 approved A01 at 3b64530. PR #1 remains open. Review feature/a02-public-website separately against feature/a01-foundation. See [A02 implementation and review notes](../A02.md). Local results and tested SHA are attached to the A02 PR. Await management review before A03.
+
+## A01 history
+
+A01.1 accepted. Foundation implementation on feature/a01-foundation targets main. See the batch PR for evidence against the latest commit. Local PostgreSQL is the development target. Docker runtime verification remains open. A02 was subsequently authorized by Directive 005.
 
 ## A01.2–A01.8 review
 
