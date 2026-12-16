@@ -57,13 +57,11 @@ class Errors {
   catch(error: unknown, host: ArgumentsHost) {
     const res = host.switchToHttp().getResponse<Response>();
     const status = error instanceof HttpException ? error.getStatus() : 500;
-    res
-      .status(status)
-      .json({
-        status: status === 503 ? "unavailable" : "error",
-        statusCode: status,
-        requestId: res.getHeader("x-request-id"),
-      });
+    res.status(status).json({
+      status: status === 503 ? "unavailable" : "error",
+      statusCode: status,
+      requestId: res.getHeader("x-request-id"),
+    });
   }
 }
 export async function createApp(env: NodeJS.ProcessEnv) {

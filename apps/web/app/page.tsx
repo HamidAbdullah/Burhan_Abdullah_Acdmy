@@ -3,8 +3,10 @@ import { english as copy } from "./messages";
 export default function Page() {
   return (
     <div className="mx-auto flex min-h-screen max-w-7xl flex-col px-6 py-8 sm:px-14">
-      <header className="flex items-center justify-between border-b border-primary/20 pb-6">
-        <strong className="font-serif text-2xl">✧ {copy.name}</strong>
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-primary/20 pb-6">
+        <strong className="font-serif text-lg sm:text-2xl">
+          ✧ {copy.name}
+        </strong>
         <span className="text-xs uppercase tracking-widest">Development</span>
       </header>
       <main className="grid flex-1 items-center gap-10 py-12 md:grid-cols-[1.2fr_1fr]">
