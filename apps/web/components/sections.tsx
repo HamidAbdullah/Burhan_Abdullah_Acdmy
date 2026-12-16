@@ -13,17 +13,24 @@ import { Action, Accordion, Badge, Empty } from "./ui/kit";
 import { words, plans, questions, steps, type Locale } from "@/content/site";
 import { availability, type Course } from "@/content/catalogue";
 export function Crumbs({
+  translated = false,
   title,
   back,
   locale,
 }: {
+  translated?: boolean;
   title: string;
   back?: "courses" | "academies";
   locale: Locale;
 }) {
   const t = words[locale];
   return (
-    <nav lang={locale} aria-label="Breadcrumb" className="crumbs">
+    <nav
+      dir={locale === "en" ? "ltr" : "rtl"}
+      lang={locale}
+      aria-label="Breadcrumb"
+      className="crumbs"
+    >
       <Link href="/">{t.home}</Link>
       {back && (
         <>
@@ -32,18 +39,24 @@ export function Crumbs({
         </>
       )}{" "}
       /{" "}
-      <span aria-current="page" lang={back ? "en" : locale}>
+      <span
+        aria-current="page"
+        lang={translated ? locale : "en"}
+        dir={translated && locale !== "en" ? "rtl" : "ltr"}
+      >
         {title}
       </span>
     </nav>
   );
 }
 export function Intro({
+  translated = false,
   title,
   description,
   locale,
   back,
 }: {
+  translated?: boolean;
   title: string;
   description: string;
   locale: Locale;
@@ -52,9 +65,16 @@ export function Intro({
   return (
     <section className="intro">
       <div className="wrap">
-        <Crumbs {...{ title, locale, back }} />
-        <h1 lang={back ? "en" : locale}>{title}</h1>
-        <p>{description}</p>
+        <Crumbs {...{ translated, title, locale, back }} />
+        <h1
+          lang={translated ? locale : "en"}
+          dir={translated && locale !== "en" ? "rtl" : "ltr"}
+        >
+          {title}
+        </h1>
+        <p lang="en" dir="ltr">
+          {description}
+        </p>
       </div>
     </section>
   );

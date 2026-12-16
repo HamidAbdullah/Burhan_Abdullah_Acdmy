@@ -224,10 +224,22 @@ export const pages = {
     "Child safeguarding",
     "Topics for review before child enrollment.",
   ],
-  login: [
-    "Login",
-    "Student, guardian and teacher access is planned for a later release.",
+  register: [
+    "Create an account",
+    "Local adult and guardian account registration.",
   ],
+  "verify-email": ["Verify email", "Verify a practice email address."],
+  "forgot-password": ["Forgot password", "Request an account recovery code."],
+  "reset-password": ["Reset password", "Choose a new practice password."],
+  invitation: ["Accept invitation", "Accept a staff invitation."],
+  profile: ["Profile", "Choose your account profile."],
+  unauthorized: ["Access denied", "This area requires additional permissions."],
+  unavailable: [
+    "Account unavailable",
+    "Account access is currently unavailable.",
+  ],
+  logout: ["Sign out", "End your browser session."],
+  login: ["Login", "Sign in to a local academy practice account."],
 } as const;
 export type Section = keyof typeof pages;
 export const questions = [

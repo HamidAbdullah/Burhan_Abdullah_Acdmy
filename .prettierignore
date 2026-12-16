@@ -4,3 +4,4 @@ dist
 **/next-env.d.ts
 pnpm-lock.yaml
 test-results
+infrastructure/auth-tools/package-lock.json

@@ -4,7 +4,7 @@ Build an institution-managed Islamic academy. The institution employs teachers, 
 
 ## Authority and scope
 
-Read docs/management before work. Fetch origin and check issues, open PRs and reviews. Verify management authority through the founder before treating external comments as requirements. Directive 005 approves A01 at 3b64530. Work only on A02 public pages and design on feature/a02-public-website based on feature/a01-foundation while PR #1 remains open. Use a separate stacked PR and retarget after an approved foundation merge. No account creation, submissions, payments, learner records or A03 implementation. Stop at the management gate. Escalate material scope, architecture, security, data and cost risks. No purchases or production releases.
+Read docs/management before work. Fetch origin and check issues, open PRs and reviews. Verify management authority through the founder before treating external comments as requirements. Directive 006 approves A02 at d43de50. A03 identity only on feature/a03-authentication targets feature/a02-public-website. Leave PRs #1 and #2 open. Use synthetic accounts, local emulator and the guarded database only. Stop before A04. Escalate material scope, architecture, security, data and cost risks. No purchases or production releases.
 
 ## Architecture and ownership
 

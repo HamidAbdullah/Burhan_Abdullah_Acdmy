@@ -46,3 +46,5 @@ See AGENTS.md and docs/management for scope and review gates.
 ## A02 public website
 
 Use [the A02 guide](docs/A02.md) for the route inventory, content boundaries, localization, local browser tests and review instructions. The public homepage is at / and the development readiness probe has moved to /foundation.
+
+See [A03 local identity setup](docs/A03.md) before integration and browser testing.

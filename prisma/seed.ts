@@ -1,3 +1,4 @@
+import { seedRoles } from "./roles";
 import "dotenv/config";
 import { Database } from "../apps/api/src/database";
 import { environment, requireDevelopment } from "../packages/validation";
@@ -9,4 +10,5 @@ db.foundation
     create: { id: "synthetic-probe" },
     update: {},
   })
+  .then(() => seedRoles(db))
   .finally(() => db.$disconnect());

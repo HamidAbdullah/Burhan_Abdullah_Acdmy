@@ -27,6 +27,11 @@ export function Footer({ locale }: { locale: Locale }) {
                 <Link
                   key={id}
                   href={"/" + id}
+                  dir={
+                    locale !== "en" && (has(t, id) || id === "book-trial")
+                      ? "rtl"
+                      : "ltr"
+                  }
                   lang={has(t, id) || id === "book-trial" ? locale : "en"}
                 >
                   {id === "book-trial"

@@ -20,3 +20,5 @@
 - Sections 9–15 cover discovery, profiles, pricing and previews in apps/web/content, route templates and client controls.
 - Sections 17–19 cover locale cookies, local fonts, metadata, sitemap and robots. Public indexing remains disabled.
 - Sections 20–25 map to tests/e2e/public.spec.ts, [review documentation](../A02.md) and actual captures in docs/evidence/a02.
+
+- Directive 006 sections 4–16 map to [A03](../A03.md), prisma and apps/api/src/identity. Sections 13–18 map to apps/web, tests/unit/identity.test.ts, tests/integration/identity.test.ts and tests/e2e/identity.spec.ts. Sections 19–23 require independent PR review.

@@ -2,7 +2,7 @@
 
 ## A02 public website
 
-Directive 005 approved A01 at 3b64530. PR #1 remains open. Review feature/a02-public-website separately against feature/a01-foundation. See [A02 implementation and review notes](../A02.md). Local results and tested SHA are attached to the A02 PR. Await management review before A03.
+Directive 005 approved A01 at 3b64530. PR #1 remains open. Review feature/a02-public-website separately against feature/a01-foundation. See [A02 implementation and review notes](../A02.md). Local results and tested SHA are attached to the A02 PR. Directive 006 approved A02 at d43de50.
 
 ## A01 history
 
@@ -21,3 +21,7 @@ A01.1 accepted. Foundation implementation on feature/a01-foundation targets main
 ## Directive 004
 
 Management conditionally accepted 2e09158. The correction batch adds a guarded migration command, configuration template and [review map](TRACEABILITY.md). See PR #1 for final local results tied to the tested SHA and [open items](BLOCKERS.md) before acceptance.
+
+## A03
+
+Directive 006 authorizes local identity on feature/a03-authentication against feature/a02-public-website. See [identity record](../A03.md). Pending independent review.
