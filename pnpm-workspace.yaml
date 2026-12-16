@@ -1,0 +1,14 @@
+packages:
+  - apps/*
+  - packages/*
+nodeLinker: hoisted
+onlyBuiltDependencies:
+  - "@prisma/engines"
+  - prisma
+  - sharp
+  - "@nestjs/core"
+overrides:
+  effect@3.20.0: ^3.22.1
+  glob@10.5.0: ^14.0.6
+  glob@13.0.7: ^14.0.6
+  minimatch@10.2.6: ^11.0.8

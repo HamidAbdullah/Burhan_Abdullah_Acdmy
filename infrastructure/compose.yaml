@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?provide a disposable admin password}
+      POSTGRES_DB: burhan_foundation
+      APP_PASSWORD: ${APP_PASSWORD:?provide a separate hex password}
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - ./init.sh:/docker-entrypoint-initdb.d/init.sh:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "burhan_foundation"]

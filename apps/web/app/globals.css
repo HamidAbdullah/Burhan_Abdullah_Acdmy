@@ -1,0 +1,7 @@
+@import "tailwindcss";
+@import "../../../packages/design-tokens/theme.css";
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: Arial, sans-serif;
+}

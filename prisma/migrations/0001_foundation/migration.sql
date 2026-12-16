@@ -1,0 +1,1 @@
+CREATE TABLE "Foundation" ("id" TEXT PRIMARY KEY);

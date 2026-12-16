@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "name": "@academy/api-client",
+  "dependencies": {
+    "@academy/contracts": "workspace:*"
+  }
+}
