@@ -63,6 +63,22 @@ export function sessionKey(req: Request) {
 export class LocalRequests implements CanActivate {
   private buckets = new Map<string, { until: number; count: number }>();
   constructor(@Inject("origin") private origin: string) {}
+  private acceptedOrigin(value: string | undefined) {
+    if (value === this.origin) return true;
+    try {
+      const configured = new URL(this.origin);
+      const candidate = value ? new URL(value) : undefined;
+      return Boolean(
+        candidate &&
+        configured.protocol === candidate.protocol &&
+        configured.port === candidate.port &&
+        ["localhost", "127.0.0.1"].includes(configured.hostname) &&
+        ["localhost", "127.0.0.1"].includes(candidate.hostname),
+      );
+    } catch {
+      return false;
+    }
+  }
   limit(key: string, max: number) {
     const now = Date.now();
     for (const [id, item] of this.buckets)
@@ -81,7 +97,7 @@ export class LocalRequests implements CanActivate {
       throw new UnauthorizedException();
     if (req.method !== "GET") {
       if (
-        req.headers.origin !== this.origin ||
+        !this.acceptedOrigin(req.headers.origin) ||
         req.headers["x-academy"] !== "1" ||
         !req.is("application/json")
       )
