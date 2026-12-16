@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "name": "@academy/validation",
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}

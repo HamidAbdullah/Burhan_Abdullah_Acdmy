@@ -1,0 +1,41 @@
+{
+  "private": true,
+  "name": "burhan-academy",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": "24.x"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "tsx": "4.23.16",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/express": "5.0.6",
+    "@types/jest": "30.0.0",
+    "jest": "30.5.2",
+    "prettier": "3.10.3",
+    "eslint": "^10",
+    "typescript-eslint": "8.76.0",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.0",
+    "prisma": "7.10.1",
+    "dotenv": "18.0.10",
+    "@types/pg": "8.23.1"
+  },
+  "scripts": {
+    "generate": "prisma generate",
+    "migrate": "prisma migrate deploy",
+    "seed": "prisma db seed",
+    "web": "next dev apps/web",
+    "api": "tsx --tsconfig apps/api/tsconfig.json apps/api/src/main.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit && tsc -p apps/web --noEmit",
+    "build": "tsc && next build apps/web",
+    "test": "tsc && jest --runInBand dist/tests/unit",
+    "integration": "tsc && jest --runInBand dist/tests/integration",
+    "e2e": "playwright test"
+  }
+}

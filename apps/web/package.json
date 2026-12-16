@@ -1,0 +1,17 @@
+{
+  "private": true,
+  "name": "@academy/web",
+  "dependencies": {
+    "next": "16.5.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "4.3.5",
+    "@tailwindcss/postcss": "4.3.5",
+    "@tanstack/react-query": "5.108.7",
+    "clsx": "2.1.1",
+    "tailwind-merge": "3.7.3",
+    "class-variance-authority": "0.7.1",
+    "@academy/design-tokens": "workspace:*",
+    "@academy/api-client": "workspace:*"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "name": "@academy/eslint-config",
+  "dependencies": {}
+}
