@@ -7,7 +7,10 @@ test("anonymous portals and course selections", async ({ page }) => {
     expect(new URL(page.url()).pathname).toBe("/login");
   }
   await page.goto("/courses/tajweed");
-  await page.locator("main").getByText("Book a Free Trial").click();
+  await page
+    .locator("main")
+    .getByRole("link", { name: "Book a Free Trial", exact: true })
+    .click();
   await expect(page.locator("form select").nth(3)).toHaveValue("Tajweed");
   for (const slug of ["hifz", "unknown"])
     expect((await page.goto("/book-trial?course=" + slug))?.status()).toBe(404);
