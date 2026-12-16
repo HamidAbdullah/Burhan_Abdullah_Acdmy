@@ -32,7 +32,11 @@ import { Access, LocalRequests } from "./identity/access";
 import { Emulator, enableIdentity } from "./identity/emulator";
 @Controller("health")
 class HealthController {
-  constructor(@Inject(Database) private db: Database) {}
+  constructor(
+    @Inject(Database) private db: Database,
+    @Inject("identityEnabled") private identityEnabled: boolean,
+    @Inject(Emulator) private identityProvider: Emulator,
+  ) {}
   @Get("live")
   @ApiOkResponse({ schema: { example: { status: "ok" } } })
   live(): Health {
@@ -46,6 +50,13 @@ class HealthController {
   async ready(): Promise<Health> {
     try {
       await this.db.foundation.findFirst({ select: { id: true } });
+      if (this.identityEnabled) {
+        const roles = await this.db.role.count();
+        const permissions = await this.db.permission.count();
+        if (roles < 17 || permissions < 1)
+          throw new Error("Identity seed incomplete");
+        await this.identityProvider.ready();
+      }
     } catch {
       throw new ServiceUnavailableException();
     }
@@ -82,6 +93,8 @@ export async function createApp(env: NodeJS.ProcessEnv) {
             ...(enabled ? [Accounts, Institution] : []),
           ],
           providers: [
+            { provide: "identityEnabled", useValue: enabled },
+            ...(!enabled ? [{ provide: Emulator, useValue: null }] : []),
             ...(enabled
               ? [
                   Access,

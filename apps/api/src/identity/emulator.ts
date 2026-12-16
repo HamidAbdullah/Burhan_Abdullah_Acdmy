@@ -74,6 +74,12 @@ export function checkDemoClaims(
   throw new UnauthorizedException();
 }
 export class Emulator {
+  async ready() {
+    await this.call("lookup", { localId: ["synthetic-readiness-probe"] }, true);
+  }
+  async revoke(subject: string) {
+    await this.call("delete", { localId: subject }, true);
+  }
   private actions = new Map<
     string,
     { expires: number; action: Action; subject: string }

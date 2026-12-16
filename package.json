@@ -34,7 +34,8 @@
     "format:check": "prettier --check .",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit && tsc -p apps/web --noEmit",
-    "build": "tsc && next build apps/web",
+    "build": "tsc && next build apps/web --webpack",
+    "build:turbopack": "tsc && next build apps/web",
     "test": "tsc && node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand dist/tests/unit",
     "integration": "tsc && node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand dist/tests/integration",
     "e2e": "playwright test"

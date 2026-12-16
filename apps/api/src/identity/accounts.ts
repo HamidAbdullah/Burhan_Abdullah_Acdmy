@@ -71,18 +71,33 @@ export class Accounts {
     const { db, idp } = this.access;
     const { kind, email, password } = input;
     this.gate.limit("register:" + digest(email), 4);
-    let subject;
+    let subject: string | undefined;
     try {
       subject = await idp.password({ email, password }, true);
     } catch (err) {
       if (err instanceof UnauthorizedException) return { accepted: true };
       throw err;
     }
-    await db.$transaction(async (tx) => {
-      const user = await tx.user.create({ data: { provider, subject, kind } });
-      await audit(tx, "account.created", user.id);
-    });
-    await idp.send(email, subject, "VERIFY_EMAIL");
+    try {
+      await db.$transaction(async (tx) => {
+        const user = await tx.user.create({
+          data: { provider, subject: subject!, kind },
+        });
+        await audit(tx, "account.created", user.id);
+      });
+    } catch (error) {
+      try {
+        await idp.revoke(subject);
+      } catch {
+        await audit(db, "registration.cleanup_failed");
+      }
+      throw error;
+    }
+    try {
+      await idp.send(email, subject, "VERIFY_EMAIL");
+    } catch {
+      await audit(db, "verification.delivery_failed");
+    }
     return { accepted: true };
   }
 
