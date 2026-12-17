@@ -72,7 +72,10 @@ export function Header({ locale }: { locale: Locale }) {
   );
   const trial = (
     <Link className="action" href="/book-trial" onClick={close}>
-      {t.trial}
+      <span>
+        {t.trial}
+        <small className="block text-xs">{t.preview}</small>
+      </span>
     </Link>
   );
   return (
@@ -97,7 +100,9 @@ export function Header({ locale }: { locale: Locale }) {
           </svg>
           <span>
             {t.brand}
-            <small lang="en">Burhan Academy</small>
+            <small lang="en" dir="ltr">
+              Burhan Academy
+            </small>
           </span>
         </Link>
         <nav className="desktop">
@@ -121,6 +126,7 @@ export function Header({ locale }: { locale: Locale }) {
                 <Link
                   key={id}
                   lang="en"
+                  dir="ltr"
                   onClick={close}
                   href={"/academies/" + id}
                 >

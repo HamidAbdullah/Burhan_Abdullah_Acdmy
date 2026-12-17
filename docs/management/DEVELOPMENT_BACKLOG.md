@@ -13,4 +13,4 @@
 - A11 administration and reporting
 - A12 security, QA and staging
 
-Later stages cover advanced academics and libraries (B), mobile (C) and assisted education (D). Directive 005 authorizes A02 only. A03 awaits management approval.
+Later stages cover advanced academics and libraries (B), mobile (C) and assisted education (D). Directive 006 authorizes A03 only. A04 awaits management approval.

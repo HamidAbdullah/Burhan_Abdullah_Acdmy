@@ -131,6 +131,9 @@ test("site links, metadata and unknown routes", async ({ page, request }) => {
   test.setTimeout(160000);
   const paths = [
     "/",
+    ...(await catalogue.list())
+      .filter((c) => c.status === "launch")
+      .map((c) => "/book-trial?course=" + c.slug),
     ...Object.keys(pages).map((k) => "/" + k),
     ...Object.keys(departments).map((k) => "/academies/" + k),
     ...(await catalogue.list()).map((c) => "/courses/" + c.slug),

@@ -20,7 +20,7 @@ export default async function CoursePage(p: Props) {
   const c = await load(p),
     locale = await getLocale();
   return (
-    <div lang="en">
+    <div lang="en" dir="ltr">
       <Intro
         locale={locale}
         title={c.title}
@@ -64,7 +64,12 @@ export default async function CoursePage(p: Props) {
               ))}
             </dl>
             {c.status === "launch" ? (
-              <Action href="/book-trial">Book a Free Trial</Action>
+              <>
+                <Action href={"/book-trial?course=" + c.slug}>
+                  Book a Free Trial
+                </Action>
+                <p className="mt-3">Preview only. Reservations are not open.</p>
+              </>
             ) : (
               <Action href="/courses">Explore launch courses</Action>
             )}

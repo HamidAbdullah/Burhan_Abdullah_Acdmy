@@ -1,3 +1,4 @@
+import { isScreen } from "@/content/identity";
 import { base } from "@/lib/seo";
 import { pages, departments } from "@/content/site";
 import { catalogue } from "@/content/catalogue";
@@ -8,7 +9,8 @@ export default async function sitemap() {
     ...Object.keys(pages)
       .filter(
         (p) =>
-          !["login", "terms", "privacy", "refunds", "safeguarding"].includes(p),
+          !isScreen(p) &&
+          !["terms", "privacy", "refunds", "safeguarding"].includes(p),
       )
       .map((p) => "/" + p),
     ...Object.keys(departments).map((p) => "/academies/" + p),

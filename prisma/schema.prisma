@@ -9,3 +9,162 @@ datasource db {
 model Foundation {
   id String @id
 }
+
+enum AccountState {
+  PENDING
+  ACTIVE
+  SUSPENDED
+  REVOKED
+}
+
+model User {
+  id          String        @id @default(uuid()) @db.Uuid
+  provider    String
+  subject     String
+  state       AccountState  @default(PENDING)
+  alias       String?
+  kind        String
+  verifiedAt  DateTime?     @db.Timestamptz
+  createdAt   DateTime      @default(now()) @db.Timestamptz
+  updatedAt   DateTime      @updatedAt @db.Timestamptz
+  roles       UserRole[]
+  student     AdultStudent?
+  guardian    Guardian?
+  sessions    Session[]
+  issued      Invitation[]  @relation("issued")
+  received    Invitation[]  @relation("received")
+  events      AuditEvent[]
+  assignments Assignment[]
+
+  @@unique([provider, subject])
+  @@index([state])
+}
+
+model Role {
+  id          String           @id @default(uuid()) @db.Uuid
+  code        String           @unique
+  users       UserRole[]
+  permissions RolePermission[]
+  invitations Invitation[]
+}
+
+model Permission {
+  id    String           @id @default(uuid()) @db.Uuid
+  code  String           @unique
+  roles RolePermission[]
+}
+
+model UserRole {
+  userId    String   @db.Uuid
+  roleId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id])
+  role      Role     @relation(fields: [roleId], references: [id])
+  grantedAt DateTime @default(now()) @db.Timestamptz
+
+  @@id([userId, roleId])
+  @@index([roleId])
+}
+
+model RolePermission {
+  roleId       String     @db.Uuid
+  permissionId String     @db.Uuid
+  role         Role       @relation(fields: [roleId], references: [id])
+  permission   Permission @relation(fields: [permissionId], references: [id])
+
+  @@id([roleId, permissionId])
+  @@index([permissionId])
+}
+
+model AdultStudent {
+  userId     String   @id @db.Uuid
+  user       User     @relation(fields: [userId], references: [id])
+  eligibleAt DateTime @default(now()) @db.Timestamptz
+}
+
+model Guardian {
+  userId String       @id @db.Uuid
+  user   User         @relation(fields: [userId], references: [id])
+  links  FamilyLink[]
+}
+
+model ManagedLearner {
+  id          String       @id @default(uuid()) @db.Uuid
+  createdAt   DateTime     @default(now()) @db.Timestamptz
+  links       FamilyLink[]
+  assignments Assignment[]
+}
+
+model FamilyLink {
+  guardianId String         @db.Uuid
+  learnerId  String         @db.Uuid
+  guardian   Guardian       @relation(fields: [guardianId], references: [userId])
+  learner    ManagedLearner @relation(fields: [learnerId], references: [id])
+  consent    Consent?
+
+  @@id([guardianId, learnerId])
+  @@index([learnerId])
+}
+
+model Consent {
+  id         String     @id @default(uuid()) @db.Uuid
+  guardianId String     @db.Uuid
+  learnerId  String     @db.Uuid
+  link       FamilyLink @relation(fields: [guardianId, learnerId], references: [guardianId, learnerId])
+  policy     String
+  recordedAt DateTime   @default(now()) @db.Timestamptz
+  revokedAt  DateTime?  @db.Timestamptz
+
+  @@unique([guardianId, learnerId])
+}
+
+model Assignment {
+  teacherId String         @db.Uuid
+  learnerId String         @db.Uuid
+  teacher   User           @relation(fields: [teacherId], references: [id])
+  learner   ManagedLearner @relation(fields: [learnerId], references: [id])
+
+  @@id([teacherId, learnerId])
+  @@index([learnerId])
+}
+
+model Invitation {
+  id          String    @id @default(uuid()) @db.Uuid
+  digest      String    @unique
+  issuerId    String    @db.Uuid
+  recipientId String    @db.Uuid
+  roleId      String    @db.Uuid
+  issuer      User      @relation("issued", fields: [issuerId], references: [id])
+  recipient   User      @relation("received", fields: [recipientId], references: [id])
+  role        Role      @relation(fields: [roleId], references: [id])
+  expiresAt   DateTime  @db.Timestamptz
+  acceptedAt  DateTime? @db.Timestamptz
+  createdAt   DateTime  @default(now()) @db.Timestamptz
+
+  @@index([recipientId])
+  @@index([issuerId])
+}
+
+model Session {
+  id        String   @id @default(uuid()) @db.Uuid
+  digest    String   @unique
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now()) @db.Timestamptz
+  expiresAt DateTime @db.Timestamptz
+  grants    String
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model AuditEvent {
+  id        String   @id @default(uuid()) @db.Uuid
+  actorId   String?  @db.Uuid
+  actor     User?    @relation(fields: [actorId], references: [id])
+  event     String
+  targetId  String?  @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  @@index([actorId, createdAt])
+  @@index([event, createdAt])
+}

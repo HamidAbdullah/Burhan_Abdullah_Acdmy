@@ -23,7 +23,7 @@ export default async function Department(p: Props) {
   const d = await load(p),
     locale = await getLocale();
   return (
-    <div lang="en">
+    <div lang="en" dir="ltr">
       <Intro {...d} locale={locale} back="academies" />
       <div className="wrap section-space flow">
         {d.slug === "quran" ? (

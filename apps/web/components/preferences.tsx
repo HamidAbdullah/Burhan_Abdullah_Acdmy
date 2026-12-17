@@ -4,18 +4,22 @@ import { Alert, Badge, Select } from "./ui/kit";
 import { Button } from "./ui/button";
 import { formText, words, type Locale } from "@/content/site";
 export function Preferences({
+  initial,
   courses,
   locale,
   trial,
   timeZones,
 }: {
+  initial?: string;
   courses: string[];
   locale: Locale;
   trial: boolean;
   timeZones: string[];
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [values, update] = useState<Record<string, string>>({});
+  const [values, update] = useState<Record<string, string>>({
+    3: initial ?? "",
+  });
   const t = words[locale];
   const f = formText[locale];
   const options = [
@@ -26,7 +30,11 @@ export function Preferences({
     timeZones,
   ];
   return (
-    <section className="card preview" lang={locale}>
+    <section
+      className="card preview"
+      lang={locale}
+      dir={locale === "en" ? "ltr" : "rtl"}
+    >
       <Badge>{t.preview}</Badge>
       <h2>{trial ? f.trial : f.admissions}</h2>
       <Alert>{f.warning}</Alert>

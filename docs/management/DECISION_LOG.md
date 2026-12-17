@@ -5,3 +5,5 @@
 - The web probe is manual. Liveness is independent of persistence. Readiness requires an accessible migrated table.
 - Defer authentication, storage, payments, video, hosting and external providers pending approval.
 - Founder update for PR #1 defers CI/CD until development is complete. Preserve the unverified workflow in infrastructure/quality.yml.example for later review.
+
+- A03 uses the isolated demo Auth emulator and PostgreSQL authorization. See [decision and ERD](../A03.md).

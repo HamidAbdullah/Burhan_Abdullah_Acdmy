@@ -50,6 +50,7 @@ export default async function Home() {
                 {t.explore}
               </Action>
             </div>
+            <p className="mt-3 text-sm">{t.preview}</p>
           </div>
           <Illustration />
         </div>

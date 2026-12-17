@@ -55,7 +55,7 @@ export default function Explorer({
         </label>
         <details>
           <summary>{t.filters}</summary>
-          <div className="fields" lang="en">
+          <div className="fields" lang="en" dir="ltr">
             {keys.map((k) => (
               <Select
                 key={k}

@@ -5,11 +5,17 @@ export default defineConfig({
   webServer: [
     {
       command: "node dist/apps/api/src/main.js",
-      env: { PORT: "3001", WEB_ORIGIN: "http://localhost:3180" },
+      env: {
+        NODE_ENV: "test",
+        IDENTITY_MODE: "firebase-emulator",
+        A03_ELIGIBLE: "adult-browser@example.test",
+        PORT: "3001",
+        WEB_ORIGIN: "http://localhost:3180",
+      },
       url: "http://127.0.0.1:3001/api/v1/health/ready",
     },
     {
-      command: "pnpm exec next start apps/web -p 3180",
+      command: "pnpm exec next start apps/web -H localhost -p 3180",
       url: "http://localhost:3180",
     },
   ],

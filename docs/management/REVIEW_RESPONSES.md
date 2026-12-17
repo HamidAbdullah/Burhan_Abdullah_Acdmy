@@ -12,3 +12,5 @@ A01.1 accepted. Directive 003 permits native PostgreSQL while Docker remains una
 ## Directive 005
 
 Management accepted FIX-001 through FIX-004. The founder kept PR #1 open. A02 retains the readiness screen at /foundation and keeps both previous browser cases, with the route adjusted. The A02 review covers public browsing and non-submitting previews. Keep all approvals and corrections on the dedicated A02 PR.
+
+- UX-001 carries only valid launch slugs to trial preferences. UX-002 labels preview CTAs. UI-004 scopes language and direction to translated and fallback blocks.

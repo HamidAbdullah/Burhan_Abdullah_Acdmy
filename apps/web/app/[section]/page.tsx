@@ -23,13 +23,22 @@ import {
 } from "@/components/sections";
 import Explorer from "@/components/explorer";
 import { Preferences } from "@/components/preferences";
-type Props = { params: Promise<{ section: string }> };
+import { Identity } from "@/components/identity";
+import { PortalShell } from "@/components/portal";
+import { isScreen, identityText } from "@/content/identity";
+import { safePortal } from "../../../../packages/contracts";
+type Props = {
+  searchParams: Promise<{ course?: string | string[] }>;
+  params: Promise<{ section: string }>;
+};
 async function identify({ params }: Props) {
   const { section } = await params;
   if (!has(pages, section)) notFound();
   return section;
 }
 export async function generateMetadata(props: Props) {
+  const portal = safePortal("/" + (await props.params).section);
+  if (portal) return { title: identityText[await getLocale()][portal] };
   const id = await identify(props);
   return metadataFor("/" + id, pages[id][0], pages[id][1]);
 }
@@ -184,30 +193,36 @@ function Info({ id }: { id: Section }) {
           </Empty>
         </>
       );
-    case "login":
+
     case "blog":
       return (
         <>
-          <Empty>
-            {id === "login"
-              ? "Sign-in is not available yet."
-              : "Articles will appear here after editorial review."}
-          </Empty>
+          <Empty>Articles will appear here after editorial review.</Empty>
           <Action href="/courses">Explore courses</Action>
         </>
       );
   }
 }
 export default async function Page(props: Props) {
+  const portal = safePortal("/" + (await props.params).section);
+  if (portal) return <PortalShell portal={portal} locale={await getLocale()} />;
   const id = await identify(props),
     locale = await getLocale(),
     [title, description] = pages[id],
     t = words[locale];
+  if (isScreen(id)) return <Identity key={id} locale={locale} screen={id} />;
   const courses = await catalogue.list();
+  const slug =
+    id === "book-trial" ? (await props.searchParams).course : undefined;
+  const selected = courses.find(
+    (c) => c.slug === slug && c.status === "launch",
+  );
+  if (slug !== undefined && !selected) notFound();
   const preview = id === "admissions" || id === "book-trial";
   return (
-    <div lang="en" dir={locale === "en" ? "ltr" : "rtl"}>
+    <div lang="en" dir="ltr">
       <Intro
+        translated={id === "book-trial" || has(t, id)}
         title={id === "book-trial" ? t.trial : has(t, id) ? t[id] : title}
         description={description}
         locale={locale}
@@ -233,6 +248,8 @@ export default async function Page(props: Props) {
               </>
             )}
             <Preferences
+              key={selected?.slug ?? id}
+              initial={selected?.title}
               timeZones={["UTC", ...Intl.supportedValuesOf("timeZone")]}
               trial={id === "book-trial"}
               locale={locale}
